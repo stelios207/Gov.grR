@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gov.gr — Επαλήθευση Στοιχείων (DEMO)</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="DEMO σελίδα επαλήθευσης στοιχείων με QR code, gov.gr-style." />
+</head>
+<body>
+  <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="" aria-hidden="true" />
+      <div class="brand-text">
+        <span class="brand-top">ΕΛΛΗΝΙΚΗ ΔΗΜΟΚΡΑΤΙΑ</span>
+        <strong class="brand-bottom">gov.gr</strong>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Κύρια πλοήγηση">
+      <button id="menuToggle" class="nav-toggle" aria-expanded="false" aria-controls="navList">Μενού</button>
+      <ul id="navList" class="nav-list">
+        <li><a class="active" href="#">Επαλήθευση</a></li>
+        <li><a href="#">Υπηρεσίες</a></li>
+        <li><a href="#">Βοήθεια</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="page-title">
+      <h1>Επαλήθευση στοιχείων ταυτότητας (DEMO)</h1>
+      <p class="muted">Αυτή είναι ενδεικτική υλοποίηση—δεν αποτελεί επίσημη υπηρεσία.</p>
+    </section>
+
+    <section class="id-card">
+      <div class="id-left">
+        <h2>Ψηφιακή Ταυτότητα</h2>
+        <dl class="id-grid">
+          <div>
+            <dt>Επώνυμο</dt>
+            <dd id="lastName">ΠΑΠΑΔΟΠΟΥΛΟΣ</dd>
+          </div>
+          <div>
+            <dt>Όνομα</dt>
+            <dd id="firstName">ΓΙΑΝΝΗΣ</dd>
+          </div>
+          <div>
+            <dt>Πατρώνυμο</dt>
+            <dd id="fatherName">ΔΗΜΗΤΡΙΟΣ</dd>
+          </div>
+          <div>
+            <dt>Ημερομηνία γέννησης</dt>
+            <dd id="dob">1993-04-11</dd>
+          </div>
+          <div>
+            <dt>Α.Δ.Τ.</dt>
+            <dd id="idNumber">ΑΒ 123456</dd>
+          </div>
+          <div>
+            <dt>ΑΜΚΑ</dt>
+            <dd id="amka">12345678901</dd>
+          </div>
+        </dl>
+
+        <details class="edit-panel">
+          <summary>Επεξεργασία στοιχείων (demo)</summary>
+          <form id="editForm" class="form-grid">
+            <label>Επώνυμο <input name="lastName" value="ΠΑΠΑΔΟΠΟΥΛΟΣ" required></label>
+            <label>Όνομα <input name="firstName" value="ΓΙΑΝΝΗΣ" required></label>
+            <label>Πατρώνυμο <input name="fatherName" value="ΔΗΜΗΤΡΙΟΣ" required></label>
+            <label>Ημ. γέννησης <input name="dob" type="date" value="1993-04-11" required></label>
+            <label>Α.Δ.Τ. <input name="idNumber" value="ΑΒ 123456" required></label>
+            <label>ΑΜΚΑ <input name="amka" pattern="\d{11}" value="12345678901" required></label>
+            <div class="actions">
+              <button type="submit" class="btn primary">Αποθήκευση</button>
+              <button type="reset" class="btn">Επαναφορά</button>
+            </div>
+          </form>
+        </details>
+      </div>
+
+      <div class="id-right">
+        <div class="qr-card">
+          <h3>QR για επαλήθευση (demo)</h3>
+          <div id="qrWrap" class="qr-wrap">
+            <img id="qrImg" alt="QR code" />
+          </div>
+          <div class="qr-actions">
+            <button id="btnGenerate" class="btn primary">Δημιουργία QR</button>
+            <button id="btnCopy" class="btn">Αντιγραφή payload</button>
+            <button id="btnPrint" class="btn">Εκτύπωση</button>
+          </div>
+          <p class="muted small">
+            Το QR περιέχει <code>JSON</code> με τα στοιχεία που βλέπεις.
+          </p>
+        </div>
+
+        <div class="verify-card">
+          <h3>Προβολή δεδομένων QR</h3>
+          <p class="muted small">Για γρήγορο test, σκάναρε το QR από άλλο κινητό ή πάτα “Προεπισκόπηση”.</p>
+          <button id="btnPreview" class="btn">Προεπισκόπηση payload</button>
+          <pre id="payloadOut" class="payload"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>DEMO • Δεν σχετίζεται με επίσημες υπηρεσίες gov.gr • © 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
